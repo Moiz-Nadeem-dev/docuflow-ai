@@ -1,0 +1,2 @@
+# Used by the Supabase CLI for `link` and `db push`. Holds no secrets.
+project_id = "docuflow-ai"

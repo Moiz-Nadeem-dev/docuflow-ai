@@ -1,0 +1,23 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "docuflow-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // Public settings for the deployed Worker. .dev.vars replaces them locally. Secrets go in .dev.vars locally and `wrangler secret put` when deployed.
+  "vars": {
+    "SUPABASE_URL": "https://ekxtmyxecfesiuyqlxbe.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_Jv3XdIwAZbx8sxLdMbHTtQ_3YxlC09-",
+    // The web app's address. Separate several with commas.
+    "ALLOWED_ORIGIN": "https://docuflow-ai-app.pages.dev",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite"
+  },
+  "queues": {
+    "producers": [{ "binding": "JOBS", "queue": "docuflow-jobs" }],
+    // One at a time, so a batch upload doesn't hit Gemini's per-minute limit all at once.
+    "consumers": [{ "queue": "docuflow-jobs", "max_batch_size": 1, "max_batch_timeout": 0, "max_concurrency": 1, "max_retries": 5, "retry_delay": 30 }]
+  },
+  // Closes jobs that stopped without an answer.
+  "triggers": { "crons": ["*/10 * * * *"] }
+}

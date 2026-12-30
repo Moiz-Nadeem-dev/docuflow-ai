@@ -1,0 +1,27 @@
+{
+  "name": "docuflow-ai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @docuflow/web",
+    "build": "npm run build -w @docuflow/web && npm run build -w @docuflow/api",
+    "preview": "npm run preview -w @docuflow/web",
+    "typecheck": "npm run typecheck -w @docuflow/web && npm run typecheck -w @docuflow/api",
+    "lint": "npm run lint -w @docuflow/web",
+    "test": "npm run test -w @docuflow/web && npm run test -w @docuflow/api",
+    "test:db": "node --test \"supabase/tests/*.test.mjs\"",
+    "dev:api": "npm run dev -w @docuflow/api"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "wrangler": "^4.177.0"
+  }
+}

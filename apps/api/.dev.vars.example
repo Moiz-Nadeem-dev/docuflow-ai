@@ -1,0 +1,15 @@
+# Copy to .dev.vars for local development. Git ignores that file.
+# When deployed, set the two secrets with `wrangler secret put` instead.
+
+SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+SUPABASE_PUBLISHABLE_KEY=
+
+# SECRET. Supabase dashboard > Project Settings > API Keys > Secret keys (sb_secret_...).
+SUPABASE_SECRET_KEY=
+
+# SECRET. Free key from https://aistudio.google.com/apikey
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.5-flash-lite
+
+# The local web app. The deployed address is in wrangler.jsonc.
+ALLOWED_ORIGIN=http://localhost:5173

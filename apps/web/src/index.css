@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/spline-sans-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The idea behind the palette: a dark desk, white paper, and a highlighter.
+   Whatever the AI has read is marked in highlighter ink. */
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --background: #eff4f3;
+  --foreground: #0d1f22;
+  --card: #ffffff;
+  --card-foreground: #0d1f22;
+  --popover: #ffffff;
+  --popover-foreground: #0d1f22;
+  --primary: #0f3a40;
+  --primary-foreground: #f3faf8;
+  --secondary: #dfe9e7;
+  --secondary-foreground: #0d1f22;
+  --muted: #e5edeb;
+  --muted-foreground: #4b6165;
+  --accent: #dfe9e7;
+  --accent-foreground: #0d1f22;
+  --destructive: #b92c2e;
+  --border: #d0dcda;
+  --input: #b9c9c7;
+  --ring: #23727c;
+  --glow: #cfe3df;
+  --chart-1: #257de0;
+  --chart-2: #d9730d;
+  --chart-grid: #dde6e4;
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-critical: #dc3c3d;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a1416;
+  --foreground: #eaf3f0;
+  --card: #101c1f;
+  --card-foreground: #eaf3f0;
+  --popover: #15262a;
+  --popover-foreground: #eaf3f0;
+  --primary: #e6f04f;
+  --primary-foreground: #14200f;
+  --secondary: #1b3035;
+  --secondary-foreground: #eaf3f0;
+  --muted: #16272b;
+  --muted-foreground: #9db2b0;
+  --accent: #1b3035;
+  --accent-foreground: #eaf3f0;
+  --destructive: #f07172;
+  --border: #22383d;
+  --input: #35525a;
+  --ring: #e6f04f;
+  --glow: #14363c;
+  --chart-1: #338ced;
+  --chart-2: #d9730d;
+  --chart-grid: #1f3338;
+}
+
+@theme inline {
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono Variable", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Paper and highlighter inks are the same in both themes, because paper is paper. */
+@theme {
+  --color-paper: #fbfdfc;
+  --color-ink: #14262a;
+  --color-ink-soft: #55696d;
+  --color-marker: #e6f04f;
+  --color-marker-pink: #ffb9cd;
+  --color-marker-blue: #a8dcff;
+  --color-marker-green: #abecc2;
+  --color-marker-orange: #ffcf94;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* Type scale. Use these instead of ad-hoc sizes so every page matches. */
+@utility text-display {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+@utility text-section {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+@utility text-page {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 650;
+}
+@utility text-card-title {
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+@utility text-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+@utility glass {
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  backdrop-filter: blur(14px);
+}
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+@keyframes drift {
+  50% { translate: 0 -9px; }
+}
+/* A few slow passes, then rest: it never loops forever. */
+@utility animate-drift {
+  animation: drift 6s ease-in-out 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

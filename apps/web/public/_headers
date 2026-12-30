@@ -1,0 +1,40 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self' data:; connect-src 'self' blob: data: https://*.supabase.co https://*.workers.dev; object-src 'none'; frame-src blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/dashboard*
+  X-Robots-Tag: noindex
+/documents*
+  X-Robots-Tag: noindex
+/invoices*
+  X-Robots-Tag: noindex
+/receipts*
+  X-Robots-Tag: noindex
+/purchase-orders*
+  X-Robots-Tag: noindex
+/expenses*
+  X-Robots-Tag: noindex
+/general*
+  X-Robots-Tag: noindex
+/duplicates*
+  X-Robots-Tag: noindex
+/assistant*
+  X-Robots-Tag: noindex
+/analytics*
+  X-Robots-Tag: noindex
+/exports*
+  X-Robots-Tag: noindex
+/settings*
+  X-Robots-Tag: noindex
+/login*
+  X-Robots-Tag: noindex
+/register*
+  X-Robots-Tag: noindex
+/forgot-password*
+  X-Robots-Tag: noindex
+/reset-password*
+  X-Robots-Tag: noindex

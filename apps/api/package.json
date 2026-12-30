@@ -1,0 +1,16 @@
+{
+  "name": "@docuflow/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../node_modules/wrangler/bin/wrangler.js dev",
+    "deploy": "node ../../node_modules/wrangler/bin/wrangler.js deploy",
+    "build": "node ../../node_modules/wrangler/bin/wrangler.js deploy --dry-run --outdir dist",
+    "typecheck": "node ../../node_modules/typescript/bin/tsc --noEmit",
+    "test": "node ../../node_modules/vitest/vitest.mjs run"
+  },
+  "dependencies": {
+    "@docuflow/shared": "*"
+  }
+}
